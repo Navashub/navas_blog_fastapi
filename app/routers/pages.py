@@ -1,13 +1,10 @@
-from fastapi import FastAPI, Request
-from fastapi.staticfiles import StaticFiles
+from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 
-app = FastAPI()
-
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
+router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory="templates")
 
+# TEMP: same in-memory data as before — moves to Postgres in the next milestone
 posts: list[dict] = [
     {
         "id": 1,
@@ -25,11 +22,7 @@ posts: list[dict] = [
     },
 ]
 
-@app.get("/", include_in_schema=False)
-@app.get("/posts", include_in_schema=False)
+@router.get("/")
+@router.get("/posts")
 def home(request: Request):
     return templates.TemplateResponse(request, "home.html", {"posts": posts, "title": "Home"})
-
-@app.get("/api/posts")
-def get_posts():
-    return posts
