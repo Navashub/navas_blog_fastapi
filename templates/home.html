@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Post list -->
+    <div class="lg:col-span-2 space-y-6">
+        {% for post in posts %}
+        <article class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+            <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2">
+                <span class="font-semibold text-blue-700 dark:text-blue-400">{{ post.author }}</span>
+                <span>&middot;</span>
+                <span>{{ post.date_posted }}</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">
+                <a href="/posts/{{ post.id }}" class="hover:underline">{{ post.title }}</a>
+            </h2>
+            <p class="text-gray-700 dark:text-gray-300">{{ post.content }}</p>
+        </article>
+        {% else %}
+        <p class="text-gray-500 dark:text-gray-400">No posts yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 h-fit">
+        <h3 class="text-xl font-bold mb-1">Our Sidebar</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">You can put any information here you'd like.</p>
+        <ul class="space-y-2">
+            <li class="border-b border-gray-200 dark:border-gray-700 pb-2">Latest Posts</li>
+            <li class="border-b border-gray-200 dark:border-gray-700 pb-2">Announcements</li>
+            <li class="border-b border-gray-200 dark:border-gray-700 pb-2">Calendars</li>
+            <li>etc</li>
+        </ul>
+    </aside>
+
+</div>
+{% endblock %}
