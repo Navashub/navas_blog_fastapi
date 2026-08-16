@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Navas Blog FastAPI </title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+
+    <!-- Apply saved theme before paint (avoids flash of wrong theme) -->
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme') || 'auto';
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = saved === 'dark' || (saved === 'auto' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='css/main.css') }}">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+
+    <nav class="bg-blue-700 dark:bg-blue-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-6">
+            <span class="text-xl font-bold">Navas Blog FastAPI</span>
+            <a href="/" class="hover:underline">Home</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="/login" class="px-4 py-2 rounded hover:bg-blue-800 dark:hover:bg-blue-800">Login</a>
+            <a href="/register" class="px-4 py-2 rounded bg-white text-blue-700 font-medium hover:bg-gray-100">Register</a>
+
+            <!-- Theme toggle -->
+            <div class="relative">
+                <button id="theme-btn" class="px-3 py-2 rounded hover:bg-blue-800 dark:hover:bg-blue-800 flex items-center gap-1">
+                    <span id="theme-label">Auto</span>
+                    <span>&#9662;</span>
+                </button>
+                <div id="theme-menu" class="hidden absolute right-0 mt-1 w-32 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded shadow-lg overflow-hidden z-10">
+                    <button data-theme="light" class="theme-option block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Light</button>
+                    <button data-theme="dark" class="theme-option block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Dark</button>
+                    <button data-theme="auto" class="theme-option block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">Auto</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', path='js/theme.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
